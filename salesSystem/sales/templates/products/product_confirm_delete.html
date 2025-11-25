@@ -1,0 +1,17 @@
+{% extends "../base.html" %}
+
+{% block title %}Delete Product{% endblock %}
+
+{% block content %}
+<div class="card p-4 shadow-sm text-center">
+    <h3 class="mb-3 text-danger">Delete Product</h3>
+
+    <p>Are you sure you want to delete <strong>{{ product.name }}</strong>?</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button class="btn btn-danger">Delete</button>
+        <a href="{% url 'product_list' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

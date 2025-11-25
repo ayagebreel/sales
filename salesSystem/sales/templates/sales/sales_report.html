@@ -1,0 +1,33 @@
+{% extends "../base.html" %}
+
+{% block title %}Sales Report{% endblock %}
+
+{% block content %}
+<div class="card p-4 shadow-sm">
+    <h3 class="mb-3">Sales Report</h3>
+
+    <a href="{% url 'sale_add' %}" class="btn btn-primary mb-3">Add Sale</a>
+
+    <table class="table table-bordered table-striped">
+        <tr>
+            <th>Employee</th>
+            <th>Client</th>
+            <th>Product</th>
+            <th>Qty</th>
+            <th>Total Price</th>
+            <th>Date</th>
+        </tr>
+
+        {% for s in sales %}
+        <tr>
+            <td>{{ s.employee.name }}</td>
+            <td>{{ s.client.name }}</td>
+            <td>{{ s.product.name }}</td>
+            <td>{{ s.quantity }}</td>
+            <td>{{ s.total_price }}</td>
+            <td>{{ s.date|date:"Y-m-d H:i" }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

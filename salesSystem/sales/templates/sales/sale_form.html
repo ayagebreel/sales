@@ -1,0 +1,17 @@
+{% extends "../base.html" %}
+
+{% block title %}Add Sale{% endblock %}
+
+{% block content %}
+<div class="card p-4 shadow-sm">
+    <h3 class="mb-3">Add Sale</h3>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button class="btn btn-success">Save Sale</button>
+        <a href="{% url 'sales_report' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}
